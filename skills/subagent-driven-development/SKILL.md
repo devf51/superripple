@@ -1,6 +1,6 @@
 ---
 name: subagent-driven-development
-description: ใช้เมื่อลงมือทำตามแผนที่มีงานอิสระต่อกันใน session ปัจจุบัน
+description: "ใช้เมื่อมีแผนเขียนไว้แล้วและมีหลายงานที่ทำแยกกันได้ใน session นี้ (Use when executing a written plan with independent tasks via subagents) keyword: subagent, dispatch, parallel tasks, ทำตามแผนด้วย subagent"
 ---
 
 # การพัฒนาแบบขับเคลื่อนด้วย Subagent

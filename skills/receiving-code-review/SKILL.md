@@ -1,6 +1,6 @@
 ---
 name: receiving-code-review
-description: ใช้เมื่อได้รับข้อเสนอแนะจาก code review ก่อนลงมือทำตาม โดยเฉพาะเมื่อข้อเสนอแนะไม่ชัดเจนหรือน่าสงสัยทางเทคนิค - ต้องใช้ความเข้มงวดทางเทคนิคและการตรวจสอบ ไม่ใช่การเออออตามหรือทำตามแบบไม่คิด
+description: "ใช้เมื่อได้รับ feedback จาก code review ก่อนลงมือแก้ (Use when receiving review comments from a human or reviewer subagent) โดยเฉพาะเมื่อคอมเมนต์ไม่ชัดหรือน่าสงสัยทางเทคนิค ต้องตรวจสอบก่อน ไม่เออออตาม"
 ---
 
 # การรับ Code Review

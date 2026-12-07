@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: ใช้เมื่อสร้างฟีเจอร์หรือแก้บั๊กใดๆ ก่อนเขียนโค้ดจริง
+description: "ใช้เมื่อสร้างฟีเจอร์ แก้บั๊ก หรือเปลี่ยนพฤติกรรมของโค้ด ก่อนเขียนโค้ดจริง (Use when implementing any feature or bugfix) keyword: test, TDD, unit test, เขียนเทสต์, เทสต์ก่อน"
 ---
 
 # การพัฒนาโดยใช้เทสต์นำ (TDD)

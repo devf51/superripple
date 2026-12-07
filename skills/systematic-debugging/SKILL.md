@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: ใช้เมื่อเจอบั๊ก เทสต์ล้มเหลว หรือพฤติกรรมที่ไม่คาดคิด ก่อนเสนอวิธีแก้
+description: "ใช้เมื่อเจอบั๊ก เทสต์ล้ม error พฤติกรรมไม่ตรงคาด หรือแก้แล้วยังไม่หาย ก่อนเสนอวิธีแก้ (Use when facing any bug, test failure, crash or unexpected behavior) keyword: bug, error, fail, exception, ไม่ทำงาน, พัง"
 ---
 
 # การดีบักอย่างเป็นระบบ

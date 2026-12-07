@@ -1,6 +1,6 @@
 ---
 name: using-git-worktrees
-description: ใช้เมื่อเริ่มงานฟีเจอร์ที่ต้องแยกจาก workspace ปัจจุบัน หรือก่อนลงมือทำตามแผน - ให้แน่ใจว่ามี workspace แยกผ่านเครื่องมือเนทีฟ หรือใช้ git worktree เป็นทางสำรอง
+description: "ใช้เมื่อเริ่มงานที่ต้องแยกจาก workspace ปัจจุบัน หรือก่อนลงมือทำตามแผน (Use when starting feature work that needs isolation) keyword: worktree, branch, isolated workspace, แยก workspace"
 ---
 
 # การใช้ Git Worktrees

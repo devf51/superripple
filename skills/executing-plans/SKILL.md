@@ -1,6 +1,6 @@
 ---
 name: executing-plans
-description: ใช้เมื่อลงมือทำตามแผนในsession ปัจจุบันโดยเป็นผู้ลงมือเอง — human partner เลือกให้ทำในนี้เลย หรือไม่มีเครื่องมือ subagent
+description: "ใช้เมื่อมีแผนเขียนไว้แล้วและต้องลงมือทำตามแผนเองใน session นี้ (Use when executing a written plan yourself) — human partner สั่งให้ทำตามแผน/ทำต่อ/implement the plan หรือไม่มีเครื่องมือ subagent"
 ---
 
 # การลงมือทำตามแผน

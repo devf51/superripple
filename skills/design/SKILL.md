@@ -1,6 +1,6 @@
 ---
 name: design
-description: ใช้เมื่อต้องออกแบบระบบก่อนเขียนแผน — เริ่มได้จาก spec ข้อความที่ human partner เล่า หรือโค้ดที่มีอยู่ ไม่ต้องมีเอกสารขั้นก่อนหน้า ได้เอกสารออกแบบ 6 หัวข้อ (เทคโนโลยี โครงสร้าง โค้ดเบส UX/UI API Database) ที่ writing-plans อ่านต่อได้ และแก้เฉพาะส่วนที่เปลี่ยนได้ทุกเมื่อ
+description: "ใช้เมื่อต้องออกแบบระบบหลังมี spec และก่อนเขียนแผน (Use when a design doc is needed before writing-plans): ออกแบบเทคโนโลยี โครงสร้าง โค้ดเบส UX/UI API Database เริ่มจาก spec ข้อความ คำเล่าของ human partner หรือโค้ดเดิมก็ได้ keyword: design, architecture, ออกแบบ, สถาปัตยกรรม"
 ---
 
 # การออกแบบ (Design)

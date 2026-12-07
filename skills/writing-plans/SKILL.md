@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: ใช้เมื่อมี spec, design หรือข้อกำหนดสำหรับงานหลายขั้นตอน ก่อนแตะโค้ด — อ่านทั้ง spec และ design แล้วแตกเป็นแผนงาน เริ่มได้แม้ไม่มีเอกสารขั้นก่อนหน้า และแก้เฉพาะงานที่กระทบได้ทุกเมื่อ
+description: "ใช้เมื่อมี spec, design หรือข้อกำหนดสำหรับงานหลายขั้นตอน ก่อนแตะโค้ด (Use when you have a spec or requirements for a multi-step task, before touching code) keyword: plan, แผน, implementation plan, แตกงาน, breakdown ใช้ได้แม้ไม่มีเอกสารขั้นก่อนหน้า"
 ---
 
 # การเขียนแผน

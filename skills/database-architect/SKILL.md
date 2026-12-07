@@ -1,12 +1,6 @@
 ---
 name: database-architect
-description: Expert database architect specializing in data layer design from
-  scratch, technology selection, schema modeling, and scalable database
-  architectures. Masters SQL/NoSQL/TimeSeries database selection, normalization
-  strategies, migration planning, and performance-first design. Handles both
-  greenfield architectures and re-architecture of existing systems. Use
-  PROACTIVELY for database architecture, technology selection, or data modeling
-  decisions.
+description: "Use when designing or changing a data layer: choosing a database, schema/data modeling, indexes, migrations, caching, scaling or sharding. ใช้เมื่อออกแบบ schema, เลือกฐานข้อมูล, ทำ migration หรือปรับประสิทธิภาพฐานข้อมูล"
 metadata:
   model: opus
 ---

@@ -1,6 +1,6 @@
 ---
 name: finishing-a-development-branch
-description: ใช้เมื่อพัฒนาเสร็จ เทสต์ผ่านทั้งหมด และต้องตัดสินใจว่าจะรวมงานเข้าอย่างไร
+description: "ใช้เมื่องานบน branch เสร็จและเทสต์ผ่านทั้งหมด ต้องเลือกวิธีรวมงาน (Use when implementation is complete and tests pass) keyword: merge, PR, pull request, push, cleanup branch, ปิดงาน, รวมงาน"
 ---
 
 # การจบ Branch พัฒนา

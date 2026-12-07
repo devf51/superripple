@@ -1,6 +1,6 @@
 ---
 name: requesting-code-review
-description: ใช้เมื่อทำงานเสร็จ, สร้างฟีเจอร์ใหญ่เสร็จ หรือก่อน merge เพื่อตรวจว่างานตรงตามข้อกำหนด
+description: "ใช้เมื่อทำงานเสร็จ ทำฟีเจอร์ใหญ่เสร็จ หรือก่อน merge เพื่อขอให้ตรวจว่างานตรงตามข้อกำหนด (Use when requesting a code review) keyword: review, ตรวจโค้ด, before merge"
 ---
 
 # การขอ Code Review

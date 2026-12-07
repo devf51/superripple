@@ -1,6 +1,6 @@
 ---
 name: writing-skills
-description: ใช้เมื่อสร้าง skill ใหม่ แก้ skill ที่มีอยู่ หรือตรวจว่า skill ใช้ได้จริงก่อนนำไปใช้
+description: "ใช้เมื่อสร้าง skill ใหม่ แก้ skill ที่มีอยู่ หรือตรวจว่า skill ใช้ได้จริง (Use when creating, editing or verifying a skill) keyword: SKILL.md, skill, description, frontmatter"
 ---
 
 # การเขียน Skill
