@@ -18,6 +18,7 @@ brainstorming (spec) → design → writing-plans → subagent-driven-developmen
 - เมื่อแก้ skill ให้ใช้ `superripple:writing-skills` และ grep หาข้อความที่อ้างถึงกฎเดิมในทุก skill ก่อนจบ (กฎเดียวกันมักซ้ำใน `executing-plans` และ `subagent-driven-development`)
 - แก้ `hooks/` หรือสคริปต์ → รัน `scripts/lint-shell.sh` และ `tests/task-brief.sh`
 - `skills/impeccable` (Apache 2.0) และ `skills/security-audit` (MIT) มีลิขสิทธิ์ของตัวเอง ห้ามลบไฟล์ license
+- `skills/debug-mantra` คัดลอกตรงตัวจาก thananon/9arm-skills (ไม่มี license) ห้ามแปลหรือแก้เนื้อหา
 
 ## กฎที่ปลั๊กอินบังคับกับ AI (อย่าทำให้อ่อนลงโดยไม่ถามผู้ใช้)
 - เริ่มเซสชันต้องอ่าน `docs/` ของโปรเจกต์ก่อนลงมือ (`using-superripple`)

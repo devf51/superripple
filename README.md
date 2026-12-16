@@ -4,7 +4,7 @@ A skills library for Claude Code, forked from [superpowers](https://github.com/o
 
 brainstorming (spec) → design (design doc) → writing-plans (plan) → subagent-driven-development or executing-plans → finishing-a-development-branch
 
-Added skills: `design`, `codebase-design`, `backend-architect`, `database-architect`, `impeccable` (frontend design), `security-audit`.
+Added skills: `design`, `codebase-design`, `backend-architect`, `database-architect`, `impeccable` (frontend design), `security-audit`, `debug-mantra`.
 
 ## Install
 
@@ -26,4 +26,4 @@ claude plugin disable superpowers@superpowers-marketplace
 
 ## License
 
-MIT, see [LICENSE](LICENSE). `skills/impeccable` (Apache 2.0) and `skills/security-audit` (MIT, Cloudflare) carry their own licenses.
+MIT, see [LICENSE](LICENSE). `skills/impeccable` (Apache 2.0) and `skills/security-audit` (MIT, Cloudflare) carry their own licenses. `skills/debug-mantra` is copied unchanged from [thananon/9arm-skills](https://github.com/thananon/9arm-skills/blob/main/skills/engineering/debug-mantra/SKILL.md), which publishes no license.
