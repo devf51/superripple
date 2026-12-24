@@ -1,5 +1,5 @@
 ---
-name: code-review
+name: branch-review
 description: "Use when reviewing a branch, a PR, work-in-progress changes, or \"review since X\"; required after implementation and the security check, before the final handoff and before merge. ใช้เมื่อขอรีวิวโค้ด หรือเมื่อทำทุกงานในแผนเสร็จก่อนปิดงาน keyword: review, code review, ตรวจโค้ด, before merge"
 ---
 
@@ -34,7 +34,7 @@ Look for it in this order:
 
 ### 3. Identify the standards sources
 
-Search the repo for every file that documents how code should be written: `CLAUDE.md`, `AGENTS.md`, `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/adr/`. When one of these exists, it must be on the list.
+Search the repo for every file that documents how code should be written: `CLAUDE.md`, `AGENTS.md`, `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/adr/`. When one of these exists, it must be on the list. Add `stack-rules.md` from the `using-superripple` skill (`../using-superripple/references/stack-rules.md`, as an absolute path): its table names the rule files for Rust, React, shadcn/ui, SQL and API code. Put the rule files that match the diff on the list too.
 
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 

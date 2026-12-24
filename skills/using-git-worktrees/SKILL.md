@@ -46,6 +46,8 @@ git rev-parse --show-superproject-working-tree 2>/dev/null
 
 ## ขั้น 1: สร้าง Workspace ที่แยกต่างหาก
 
+**มีแผนหรือ design ที่จะทำตาม:** ก่อนสร้าง `git status --short docs/` ต้องว่าง ไม่ว่าง → commit ไฟล์ใน `docs/` ของงานนี้ก่อน worktree ใหม่เห็นเฉพาะสิ่งที่ commit แล้ว หลังสร้าง ตรวจว่าไฟล์แผนอยู่ใน worktree ไม่อยู่ → worktree แตกจาก commit อื่น (เครื่องมือเนทีฟบางตัวแตกจาก branch หลักบน remote) นำ commit ของแผนเข้ามาด้วย `git merge --ff-only <branch เดิม>` ก่อนไปต่อ
+
 **คุณมีสองกลไก ลองตามลำดับนี้**
 
 ### 1a. เครื่องมือ Worktree เนทีฟ (แนะนำ)

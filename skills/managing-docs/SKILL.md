@@ -21,6 +21,8 @@ description: "ใช้เมื่อจะเขียน ย้าย หร�
 | บันทึกการตัดสินใจ | `docs/adr/<NNNN>-<slug>.md`, สารบัญ: `docs/adr/README.md` | `superripple:system-design` และ `superripple:backend-design` (สถาปัตยกรรม), `superripple:domain-modeling` (เรื่องอื่น) รูปแบบจาก `superripple:architecture-decision-records` |
 | คำศัพท์ | `docs/GLOSSARY.md` | `superripple:domain-modeling` |
 
+**อยู่นอก `docs/` ได้:** `PRODUCT.md` และ `DESIGN.md` ที่รากโปรเจกต์ กับโฟลเดอร์ `.impeccable/` เพราะเครื่องมือของ `superripple:impeccable` หาจากที่นั่น `DESIGN.md` ที่รากเป็นระบบหน้าตาทั้งโปรเจกต์ คนละไฟล์กับ `DESIGN.md` จาก Stitch ใน `docs/design/UI/<screen>/` ซึ่งเป็นแบบอ้างอิงของหน้าจอเดียว
+
 `<topic>` คือชื่อฟีเจอร์แบบ kebab-case ภาษาอังกฤษ ตั้งครั้งเดียวตอน design แล้วใช้คำเดิมทุกโฟลเดอร์ เพื่อให้ค้นคำเดียวเจอทุกเอกสารของฟีเจอร์นั้น
 
 ไม่มีเอกสารชนิด spec: requirement อยู่ใน design doc
@@ -32,7 +34,7 @@ description: "ใช้เมื่อจะเขียน ย้าย หร�
 3. **เรื่องหนึ่งอยู่ที่เดียว** ที่อื่นลิงก์ไปหา ไม่ลอกเนื้อหา
 4. **เอกสารต้องตรงกับโค้ด:** งานที่เปลี่ยนสิ่งที่ design หรือแผนเขียนไว้ แก้เอกสารนั้นใน commit เดียวกัน
 5. **ห้ามใส่ secret** (รหัสผ่าน token key ข้อมูลส่วนตัวจริง) ในเอกสารใดๆ
-6. **ไม่ลบเอกสารเก่าเอง** ที่ไม่ใช้แล้วให้ถามผู้ใช้ก่อน
+6. **ไม่ลบเอกสารเก่าเอง** ที่ไม่ใช้แล้วให้ถามผู้ใช้ก่อน ยกเว้น `docs/handoff/<topic>-wip.md` ที่ย้ายเนื้อหาเข้าสรุปท้ายแล้ว ลบได้เลยตาม `superripple:handoff`
 
 ## เจอโครงสร้างเก่า
 

@@ -24,7 +24,7 @@ There is no separate spec document: requirements are section 0 of the design doc
 | Written for superripple | `design`, `system-design`, `backend-design`, `frontend-design`, `managing-docs`, `handoff`, `test-baseline` |
 | [shadcn-ui/ui](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) (official, MIT), unchanged, commit `3f0c4ac` | `shadcn` |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0) | `impeccable` |
-| [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), commit `688f28b`, adapted to the folders and steps above | `grill-with-docs`, `grilling`, `domain-modeling`, `code-review`, `codebase-design` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), commit `688f28b`, adapted to the folders and steps above | `grill-with-docs`, `grilling`, `domain-modeling`, `branch-review` (upstream name `code-review`, renamed because Claude Code has a built-in skill with that name), `codebase-design` |
 | [thananon/9arm-skills](https://github.com/thananon/9arm-skills) (no license published), unchanged, commit `a1fc303` | `debug-mantra`, `scrutinize`, `post-mortem`, `qwenchance` |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT), plus one section on where reports go | `security-audit` |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT), commit `18e8440`; the first one is renamed from `vercel-react-best-practices` | `react-best-practices`, `web-design-guidelines` |
@@ -33,6 +33,8 @@ There is no separate spec document: requirements are section 0 of the design doc
 | [anthropics/skills](https://github.com/anthropics/skills) (Apache 2.0), commit `719bc4d`; `scripts/with_server.py` is the version from [PR #1039](https://github.com/anthropics/skills/pull/1039) (`c05ad27`, not merged upstream), which fixes a shell injection | `webapp-testing` |
 | [wshobson/agents](https://github.com/wshobson/agents) (MIT), unchanged, commit `dcc9d91` | `api-design-principles`, `postgresql-table-design`, `architecture-patterns`, `architecture-decision-records` |
 | superpowers (MIT) | the rest |
+
+Where our rules differ from an unchanged skill (money, JSON names, clippy, tests against a real database), the rule is in `skills/using-superripple/references/stack-rules.md` and the skills it points to.
 
 ## ติดตั้ง (Install)
 

@@ -12,12 +12,20 @@ that is not in the ledger's `Baseline failing` line is yours: fix it before
 going on. Ledger `Final: suite <pass>/<total> · build <result> (baseline
 <pass>/<total>)`.
 
+**The system has a UI:** walk every main workflow of the design's section 4.1
+from start to end in a browser, against the built app, with
+superripple:webapp-testing (superripple:frontend-design says how to open it).
+Check what the user sees, and that the console has no errors. A break is yours:
+fix it before going on. Ledger `Final: e2e <pass>/<workflows>`. No browser →
+ledger `Final: e2e ยังไม่ยืนยัน: <reason>`.
+
 ### 2. Security check
 
 Use superripple:security-audit in diff review mode on the whole branch (merge
 base to HEAD) and save the report to `docs/security/<topic>-security.md`.
 Findings the gate blocks on are fixed now, by one implementer with TDD, and
-the check runs again. The rest join the fix wave and the handoff. Ledger
+the check runs again. `incomplete` is not a pass: follow "When the diff review
+is incomplete" in that skill first. The rest join the fix wave and the handoff. Ledger
 `Final: security <verdict> → <report path>`.
 
 ### 3. Code review
@@ -27,7 +35,7 @@ The final whole-branch review gets a package: run
 from the working tree you're executing in (MERGE_BASE = the commit the
 branch started from, e.g. `git merge-base main HEAD`), so the reviewers read
 one file instead of re-deriving the branch diff with git commands. Then use
-superripple:code-review with the package path, the plan, the design doc, and
+superripple:branch-review with the package path, the plan, the design doc, and
 `docs/design/UI/` when the branch touches UI. Its reviewers run on the most
 capable available model (see SKILL.md's Model Selection). Give them the plan's
 Review Focus section ("จุดที่ต้องรีวิว") and the ledger's `Ruling:`,

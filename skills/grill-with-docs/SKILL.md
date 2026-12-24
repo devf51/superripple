@@ -1,11 +1,13 @@
 ---
 name: grill-with-docs
-description: "ใช้หลัง brainstorming และก่อน design (Use after the requirements are agreed and before superripple:design) หรือเมื่อผู้ใช้อยากให้ซักแผน/แบบให้คมขึ้น keyword: grill, ซัก, ไล่ถาม, stress-test"
+description: "ใช้หลัง brainstorming และก่อน design (Use after the requirements are agreed and before superripple:design) หรือเมื่อผู้ใช้อยากให้ซักแผน/แบบให้คมขึ้น keyword: grill, grill me, ซัก, ไล่ถาม, stress-test"
 ---
 
 # ซัก requirement ก่อนออกแบบ (Grill with docs)
 
 เรียก Skill tool สองครั้ง: `superripple:grilling` และ `superripple:domain-modeling` แล้วทำตามทั้งคู่พร้อมกัน: ซักทีละรอบตาม grilling และจดคำศัพท์ลง `docs/GLOSSARY.md` กับการตัดสินใจลง `docs/adr/` ทันทีที่แต่ละเรื่องสรุปได้
+
+ถามทั้งชุดต่อรอบโดยตั้งใจ ต่างจาก brainstorming และ design ที่ถามทีละข้อ: ตอนนี้เป้าหมายชัดแล้ว คำถามที่ไม่ขึ้นต่อกันตอบพร้อมกันได้เร็วกว่า
 
 ## อินพุต
 

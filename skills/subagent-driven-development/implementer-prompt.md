@@ -53,15 +53,26 @@ Subagent (general-purpose):
     While iterating, run the focused test for what you're changing; run the
     full suite once before committing, not after every edit.
 
+    ## Stack Rules
+
+    [Delete this section when the task touches none of the rows.]
+    Before writing code, read [STACK_RULES: absolute path of
+    using-superripple/references/stack-rules.md]. For this task the rows are:
+    [ROWS: for example "React / Next.js", "SQL"]. Open the skill files those rows
+    name and the rule files that match the task. They are all on disk; do not
+    fetch them. Where that file differs from a skill, that file wins.
+
     ## Rust
 
     [Delete this section when the task has no Rust.]
-    Before writing code, read [RUST_SKILL_DIR: absolute path of the rust-skills
-    folder]/SKILL.md and open the rule files that match the task. They are all on
-    disk; do not fetch them. After every change and before each commit, run
+    After every change and before each commit, run
     `cargo clippy --workspace --all-targets -- -D warnings` (or the project's own
-    clippy command) and fix what it reports. Never silence a lint with `#[allow]`
-    without a stated reason. Report warnings that were there before you.
+    clippy command) and fix what it reports. Warnings before this plan:
+    [BASELINE_CLIPPY: the ledger's number, and the path of clippy-baseline.txt when
+    it is not 0]. When it is not 0, run without `-- -D warnings`: the standard is
+    no new warnings against that list (compare with `clippy_list` from
+    stack-rules.md, copied whole), and you leave the old ones alone. Never
+    silence a lint without a stated reason.
 
     ## You Do Not Dispatch Subagents
 
@@ -149,6 +160,8 @@ Subagent (general-purpose):
     - **TDD Evidence** (if TDD was required for this task):
       - RED: command run, relevant failing output before implementation, and why the failure was expected
       - GREEN: command run and relevant passing output after implementation
+    - **Stack Rules** (if that section is present): the rule files you opened,
+      and any rule you skipped with the reason
     - **Rust Evidence** (if the task touches Rust): the clippy command you ran
       after your last change, its exit code, and the rule ids you applied
     - **UI Evidence** (if the task touches UI): build command and exit code,

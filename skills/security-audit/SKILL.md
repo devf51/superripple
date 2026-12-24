@@ -23,6 +23,16 @@ The report has these parts, in this order: the range or commit that was checked;
 - An `open` finding of severity high or critical in a repository that people outside the project can read: ask the user before you commit the report.
 - Put the verdict and each open finding in the summary handoff (`docs/handoff/<topic>-summary.md`).
 
+### When the diff review is incomplete
+
+The packet holds 160,000 bytes of diff by default, and a whole branch is often larger. Then the builder names the changed lines that it left out, and the gate exits with status 4. That is not a pass. In this order:
+
+1. Build the packet again with a larger `--max-diff-bytes`, up to about a third of your context (230000 for 200,000 tokens).
+2. Still incomplete: review the branch in ranges that touch each other and cover it from merge base to HEAD, each with its own packet and gate run: `--no-merge-base --base <A> --head <B>`, cut between tasks. Check each finding against the code at HEAD, because a later range can already fix it.
+3. Lines that no range holds (one very large file): read those ranges yourself, or write `incomplete` with the files and lines in the report and in the summary handoff. Never write `pass`.
+
+Exit status 2 means that the review did not run: correct the output and run the gate again. Exit status 10 means that there is nothing to review: write `pass (nothing to review)`.
+
 ## Choose a workflow
 
 Each workflow finds a different kind of defect. Choose from what the user asks and what the code is, not from habit. For a full audit, run `node "$SKILL_DIR/advise.cjs" --repo <checkout>` first: it reads the repository (no code runs, nothing is fetched), prints the steps to run with an estimate of agents and hours, the warnings about what the audit cannot see, and the questions to ask the user. Show that output to the user with your plan.

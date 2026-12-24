@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: "Use when the user wants to stress-test a plan, decision or idea, or uses any 'grill' trigger phrase. ใช้เมื่อผู้ใช้อยากให้ซักไอเดียหรือการตัดสินใจ โดยไม่ต้องเก็บเป็นเอกสาร keyword: grill, ซัก, ไล่ถาม"
+description: "Use when superripple:grill-with-docs calls it, or when the user wants an idea or decision questioned in the conversation only, with nothing written to docs. ใช้เมื่อ grill-with-docs เรียก หรือเมื่อผู้ใช้บอกว่าไม่ต้องเก็บเป็นเอกสาร"
 ---
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.

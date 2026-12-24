@@ -1,6 +1,6 @@
 ---
 name: executing-plans
-description: "ใช้เมื่อมีแผนเขียนไว้แล้วและต้องลงมือทำตามแผนเองใน session นี้ (Use when executing a written plan yourself) — human partner สั่งให้ทำตามแผน/ทำต่อ/implement the plan หรือไม่มีเครื่องมือ subagent"
+description: "ใช้เมื่อมีแผนเขียนไว้แล้วและต้องลงมือทำตามแผนเองใน session นี้ (Use when executing a written plan yourself) — human partner สั่งให้ทำตามแผน/ทำต่อ/implement the plan หรือไม่มีเครื่องมือ subagent หรืองานในแผนผูกกันแน่น (tightly coupled tasks)"
 ---
 
 # การลงมือทำตามแผน
@@ -19,11 +19,17 @@ description: "ใช้เมื่อมีแผนเขียนไว้แ
 
 มีสี่อย่างที่หยุดคุณ และมีแค่นี้: การทำที่ย้อนกลับไม่ได้หรือทำลายล้าง การกระทำที่อ่อนไหวด้านความปลอดภัย ผลข้างเคียงนอก worktree นี้ที่ธรรมเนียมบอกให้ถามก่อน (merge, push ไป branch ที่ใช้ร่วมกัน, publish) และแผนที่พังจนทุกทางข้างหน้าเป็นการเดา สำหรับเรื่องเหล่านั้น หยุดและถาม
 
+คำสั่ง "หยุดแล้วถามผู้ใช้" ใน skill อื่นที่เรียกระหว่างแผน ไม่ใช่เหตุข้อที่ห้า ตัดสินเองแล้วจด `Ruling:`
+
+- **ลองแล้วไม่ได้ ~3 ครั้ง** (qwenchance): เปลี่ยนวิธี ไม่ลองแบบเดิมซ้ำ หมดวิธีแล้ว → จอดข้อนั้นและไปงานที่ไม่ขึ้นกับมัน
+- **ทำซ้ำบั๊กไม่ได้** (debug-mantra): ไม่เดาวิธีแก้ จดสิ่งที่ลองและหลักฐานที่ขาด จอดไว้ในส่วน "ที่ค้าง" ของ handoff แล้วทำงานที่ไม่ขึ้นกับมันต่อ
+- **ไม่ได้ระบุ registry** (shadcn): ใช้ตาม `notes.md` ของหน้าจอหรือ `components.json` ไม่มีทั้งคู่ → `@shadcn`
+
 ## เมื่อไหร่ควรใช้
 
 - คุณมีแผนจาก superripple:writing-plans และ human partner เลือกให้ทำในนี้ตอนส่งต่อ
 - harness ของคุณไม่มีเครื่องมือ subagent (ดูเอกสารอ้างอิงตามแพลตฟอร์มใน `../using-superripple/references/`) ห้ามแต่งการส่งงานขึ้นมา ทำตามแผนที่นี่
-- งานส่วนใหญ่เป็นอิสระต่อกัน — เงื่อนไขเดียวกับ superripple:subagent-driven-development
+- งานในแผนผูกกันแน่น (งานหลังใช้หรือแก้สิ่งที่งานก่อนเพิ่งทำเกือบทุกงาน): ทำที่นี่ ไม่ใช้ superripple:subagent-driven-development เพราะ context เดียวเห็นทุกงาน งานที่เป็นอิสระต่อกันทำที่นี่ก็ได้
 
 แผนที่ระบุครบทำให้การลงมือในนี้เป็นการถอดความบวกการทดสอบ: ทำงานได้ดีบนโมเดลระดับกลางของ session และจุดเดียวที่โมเดลเก่งที่สุดคุ้มค่าคือรีวิวสุดท้าย ซึ่ง skill นี้ส่งแยกต่างหาก บอก human partner เมื่อพวกเขาเลือกทำในนี้
 
@@ -49,7 +55,7 @@ digraph process {
     "Setup: worktree, workspace + ledger, read plan + design, test baseline, pre-flight scan" [shape=box];
     "More tasks remain?" [shape=diamond];
     "Full suite + build against baseline, then security-audit on the branch diff" [shape=box];
-    "Final whole-branch code-review (fresh reviewers if you have them)" [shape=box];
+    "Final branch-review (fresh reviewers if you have them)" [shape=box];
     "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" [shape=box];
     "Summary handoff, then delete this plan's workspace" [shape=box];
     "Use superripple:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
@@ -66,8 +72,8 @@ digraph process {
     "task-done: run tests, ledger the result; mark todo complete" -> "More tasks remain?";
     "More tasks remain?" -> "task-start: brief + BASE; read the brief" [label="yes"];
     "More tasks remain?" -> "Full suite + build against baseline, then security-audit on the branch diff" [label="no"];
-    "Full suite + build against baseline, then security-audit on the branch diff" -> "Final whole-branch code-review (fresh reviewers if you have them)";
-    "Final whole-branch code-review (fresh reviewers if you have them)" -> "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger";
+    "Full suite + build against baseline, then security-audit on the branch diff" -> "Final branch-review (fresh reviewers if you have them)";
+    "Final branch-review (fresh reviewers if you have them)" -> "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger";
     "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" -> "Summary handoff, then delete this plan's workspace";
     "Summary handoff, then delete this plan's workspace" -> "Use superripple:finishing-a-development-branch";
 }
@@ -88,7 +94,7 @@ workspace และ ledger ใช้ร่วมกับ superripple:subagent-d
 
 อ่านแผนหนึ่งครั้ง จดบริบทและข้อจำกัดทั่วไป และสร้าง todo หนึ่งอันต่องาน ถ้าแผนระบุ Design ให้อ่านด้วย: design คืออำนาจที่แผนอ้างเหตุผล และความขัดแย้งในแผนถูกตัดสินตามมัน (หัวข้อ 0 Requirement ชนะหัวข้ออื่น) แผนที่ไม่มี design ที่เข้าถึงได้ ให้จดใน ledger ว่าเป็นอย่างนั้น — ruling ที่ทำโดยไม่มี design เป็นแบบชั่วคราว
 
-**SUB-SKILL ที่ต้องใช้:** โหลด superripple:test-driven-development ตอนนี้ ก่อนงานที่ 1 มันควบคุมทุกขั้นของทุกงานด้านล่าง แผนที่ขั้นตอนบอก "เขียนเทสต์ที่ล้มเหลวก่อน" อยู่แล้วก็ไม่ได้ยกเว้นคุณจากการอ่านมัน แผนมีงาน UI → โหลด superripple:frontend-design ด้วย
+**SUB-SKILL ที่ต้องใช้:** โหลด superripple:test-driven-development ตอนนี้ ก่อนงานที่ 1 มันควบคุมทุกขั้นของทุกงานด้านล่าง แผนที่ขั้นตอนบอก "เขียนเทสต์ที่ล้มเหลวก่อน" อยู่แล้วก็ไม่ได้ยกเว้นคุณจากการอ่านมัน แผนมีงาน UI → โหลด superripple:frontend-design ด้วย และอ่าน `../using-superripple/references/stack-rules.md` แถวที่ตรงกับไฟล์ที่แผนแตะ
 
 **SUB-SKILL ที่ต้องใช้:** รัน superripple:test-baseline และบันทึกบรรทัด `Baseline:` ลง ledger ก่อนงานที่ 1 ถ้า using-git-worktrees รันให้แล้วและยังไม่มี commit ใหม่ ใช้ผลนั้น
 
@@ -124,7 +130,7 @@ Commit ตามที่ขั้น commit ของแผนบอก งา�
 - ทุกเทสต์ที่ brief ระบุมีอยู่และรันในงานนี้ และคุณอ่านผลแล้ว
 - การรันเทสต์สุดท้ายของงานผ่าน — `task-done` คือการรันนั้น และมันเขียนคำสั่งกับผลลงในบรรทัด ledger
 - งานที่แตะหน้าตา: build ผ่าน เทียบกับแบบแล้วและจดสิ่งที่ต่าง และรัน critique, polish แล้วตรวจท้ายด้วย web-design-guidelines แล้ว
-- งานที่แตะ Rust: ใช้ superripple:rust-skills ตอนเขียน และ `cargo clippy --workspace --all-targets -- -D warnings` (หรือคำสั่งของโปรเจกต์) exit 0 หลังแก้ครั้งสุดท้าย
+- งานที่แตะ Rust: ใช้ superripple:rust-skills ตอนเขียน และ `cargo clippy --workspace --all-targets -- -D warnings` (หรือคำสั่งของโปรเจกต์) exit 0 หลังแก้ครั้งสุดท้าย ถ้า `Baseline clippy` ไม่ใช่ 0: ไม่มีคำเตือนใหม่เทียบกับ `clippy-baseline.txt`
 - ทุกบรรทัด `คาดหวัง:` / `Expected:` ใน brief ถูกเทียบกับผลจริง
 - ทุกการเบี่ยงจาก brief มีบรรทัด `Ruling:` ใน ledger
 
@@ -156,17 +162,19 @@ Commit ตามที่ขั้น commit ของแผนบอก งา�
 
 รันคำสั่งชุดเดียวกับตอนทำ baseline (build, lint, เทสต์ทั้งหมด) เทสต์ที่ล้มเหลวและไม่อยู่ใน `Baseline failing` คือของเรา แก้ก่อนไปต่อ บันทึก `Final: suite <ผ่าน>/<ทั้งหมด> · build <ผล> (baseline <ผ่าน>/<ทั้งหมด>)`
 
+**ระบบมีหน้าจอ:** เดินเวิร์กโฟลว์หลักทุกข้อใน design หัวข้อ 4.1 ตั้งแต่ต้นจนจบในเบราว์เซอร์กับแอปที่ build แล้ว ด้วย `superripple:webapp-testing` (วิธีเปิดอยู่ใน `superripple:frontend-design`) ตรวจผลที่ผู้ใช้เห็นและ console ไม่มี error ที่พังคือของเรา แก้ก่อนไปต่อ บันทึก `Final: e2e <ผ่าน>/<เวิร์กโฟลว์ทั้งหมด>` เปิดเบราว์เซอร์ไม่ได้ → บันทึก `Final: e2e ยังไม่ยืนยัน: <เหตุผล>`
+
 ### 2. ตรวจ security
 
-**SUB-SKILL ที่ต้องใช้:** `superripple:security-audit` แบบ diff review กับทั้ง branch (จาก merge base ถึง HEAD) บันทึกรายงานที่ `docs/security/<topic>-security.md` ข้อค้นพบที่ gate บล็อก แก้ด้วย TDD ก่อนไปขั้น 3 แล้วรันซ้ำ ที่เหลือส่งต่อให้รอบแก้และ handoff บันทึก `Final: security <verdict> → <พาธรายงาน>`
+**SUB-SKILL ที่ต้องใช้:** `superripple:security-audit` แบบ diff review กับทั้ง branch (จาก merge base ถึง HEAD) บันทึกรายงานที่ `docs/security/<topic>-security.md` ข้อค้นพบที่ gate บล็อก แก้ด้วย TDD ก่อนไปขั้น 3 แล้วรันซ้ำ ที่เหลือส่งต่อให้รอบแก้และ handoff ผล `incomplete` ไม่ใช่ผ่าน: ทำตามหัวข้อ "When the diff review is incomplete" ของ skill นั้นก่อน บันทึก `Final: security <verdict> → <พาธรายงาน>`
 
 ### 3. Code review ทั้ง branch
 
 รัน `../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE HEAD` ด้วยพาธสัมบูรณ์ จาก working tree ที่คุณลงมืออยู่ (MERGE_BASE = commit ที่ branch เริ่ม เช่น `git merge-base main HEAD`)
 
-**SUB-SKILL ที่ต้องใช้:** `superripple:code-review` ส่งพาธแพ็กเกจ พาธแผนและ design แบบใน `docs/design/UI/` (ถ้าแตะ UI) ส่วน "จุดที่ต้องรีวิว" (Review Focus) ของแผนตรงตัวถ้ามี (ประเภทอินพุตและโหมดล้มเหลวที่เทสต์ของแผนไม่ครอบคลุม — ผู้รีวิวตรวจแต่ละข้อโดยตั้งใจ) และบรรทัด `Ruling:` ของ ledger เพื่อให้มันชั่งน้ำหนักการตัดสินใจที่คุณทำ นี่คือ context หน้าใหม่ครั้งเดียวที่ทั้งการรันซื้อ ห้ามข้าม และห้ามแทนที่ด้วยการอ่าน diff เอง
+**SUB-SKILL ที่ต้องใช้:** `superripple:branch-review` ส่งพาธแพ็กเกจ พาธแผนและ design แบบใน `docs/design/UI/` (ถ้าแตะ UI) ส่วน "จุดที่ต้องรีวิว" (Review Focus) ของแผนตรงตัวถ้ามี (ประเภทอินพุตและโหมดล้มเหลวที่เทสต์ของแผนไม่ครอบคลุม — ผู้รีวิวตรวจแต่ละข้อโดยตั้งใจ) และบรรทัด `Ruling:` ของ ledger เพื่อให้มันชั่งน้ำหนักการตัดสินใจที่คุณทำ นี่คือ context หน้าใหม่ครั้งเดียวที่ทั้งการรันซื้อ ห้ามข้าม และห้ามแทนที่ด้วยการอ่าน diff เอง
 
-**ไม่มีเครื่องมือ subagent:** code-review บอกวิธีรีวิวเอง ทำเป็นรอบแยก เขียน `Final review: self-review (no subagent tool)` ลง ledger และบอกในข้อความสุดท้าย: การรีวิวตัวเองโดยผู้เขียนอ่อนกว่าผู้รีวิวหน้าใหม่ และ human partner ตัดสินว่าพอไหมก่อน merge
+**ไม่มีเครื่องมือ subagent:** branch-review บอกวิธีรีวิวเอง ทำเป็นรอบแยก เขียน `Final review: self-review (no subagent tool)` ลง ledger และบอกในข้อความสุดท้าย: การรีวิวตัวเองโดยผู้เขียนอ่อนกว่าผู้รีวิวหน้าใหม่ และ human partner ตัดสินว่าพอไหมก่อน merge
 
 ### 4. รอบแก้ครั้งเดียว
 

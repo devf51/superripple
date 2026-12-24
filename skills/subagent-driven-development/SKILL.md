@@ -19,6 +19,12 @@ description: "ใช้เมื่อมีแผนเขียนไว้แ
 
 มีสี่อย่างที่หยุดคุณ และมีแค่นี้: การทำที่ย้อนกลับไม่ได้หรือทำลายล้าง การกระทำที่อ่อนไหวด้านความปลอดภัย ผลข้างเคียงนอก worktree นี้ที่ธรรมเนียมบอกให้ถามก่อน (merge, push ไป branch ที่ใช้ร่วมกัน, publish) และแผนที่พังจนทุกทางข้างหน้าเป็นการเดา สำหรับเรื่องเหล่านั้น หยุดและถาม
 
+คำสั่ง "หยุดแล้วถามผู้ใช้" ใน skill อื่นที่เรียกระหว่างแผน ไม่ใช่เหตุข้อที่ห้า ตัดสินเองแล้วจด `Ruling:`
+
+- **ลองแล้วไม่ได้ ~3 ครั้ง** (qwenchance): เปลี่ยนวิธี ไม่ลองแบบเดิมซ้ำ ผู้ลงมือที่ติดรายงาน BLOCKED แล้วใช้วงจรแก้ตามปกติ
+- **ทำซ้ำบั๊กไม่ได้** (debug-mantra): ไม่เดาวิธีแก้ จดสิ่งที่ลองและหลักฐานที่ขาด จอดไว้ในส่วน "ที่ค้าง" ของ handoff แล้วทำงานที่ไม่ขึ้นกับมันต่อ
+- **ไม่ได้ระบุ registry** (shadcn): ใช้ตาม `notes.md` ของหน้าจอหรือ `components.json` ไม่มีทั้งคู่ → `@shadcn`
+
 ## เมื่อไหร่ควรใช้
 
 ```dot
@@ -33,7 +39,7 @@ digraph when_to_use {
     "Have implementation plan?" -> "Tasks mostly independent?" [label="yes"];
     "Have implementation plan?" -> "Manual execution or brainstorm first" [label="no"];
     "Tasks mostly independent?" -> "Partner chose inline, or no subagent tool?" [label="yes"];
-    "Tasks mostly independent?" -> "Manual execution or brainstorm first" [label="no - tightly coupled"];
+    "Tasks mostly independent?" -> "executing-plans" [label="no - tightly coupled"];
     "Partner chose inline, or no subagent tool?" -> "executing-plans" [label="yes"];
     "Partner chose inline, or no subagent tool?" -> "subagent-driven-development" [label="no"];
 }
@@ -65,7 +71,7 @@ digraph process {
 
     "Setup: worktree, ledger check, read plan + design, test baseline, pre-flight review" [shape=box];
     "More tasks remain?" [shape=diamond];
-    "Baseline check, security, code-review, summary handoff: read references/final-review.md" [shape=box];
+    "Baseline check, e2e, security, branch-review, summary handoff: read references/final-review.md" [shape=box];
     "Summary handoff committed: delete this plan's workspace" [shape=box];
     "Use superripple:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
 
@@ -81,8 +87,8 @@ digraph process {
     "Fix loop: read references/fix-loop.md before every round" -> "Append completion to ledger, mark todo complete" [label="addressed, or parked at the cap"];
     "Append completion to ledger, mark todo complete" -> "More tasks remain?";
     "More tasks remain?" -> "Dispatch implementer subagent (./implementer-prompt.md)" [label="yes"];
-    "More tasks remain?" -> "Baseline check, security, code-review, summary handoff: read references/final-review.md" [label="no"];
-    "Baseline check, security, code-review, summary handoff: read references/final-review.md" -> "Summary handoff committed: delete this plan's workspace";
+    "More tasks remain?" -> "Baseline check, e2e, security, branch-review, summary handoff: read references/final-review.md" [label="no"];
+    "Baseline check, e2e, security, branch-review, summary handoff: read references/final-review.md" -> "Summary handoff committed: delete this plan's workspace";
     "Summary handoff committed: delete this plan's workspace" -> "Use superripple:finishing-a-development-branch";
 }
 ```
@@ -148,7 +154,7 @@ digraph process {
 - บันทึกตัวตน agent ของผู้ลงมือจากผลการส่ง — รอบแก้ 1-3 ทำต่อกับ agent นี้
 - ห้ามส่งผู้ลงมือหลายตัวพร้อมกัน (ชนกัน)
 
-- งานที่แตะ Rust: เติมพาธโฟลเดอร์ `rust-skills` ในส่วน Rust ของเทมเพลต subagent ไม่เห็นกฎใน using-superripple
+- **กฎตามเทคโนโลยี:** subagent ไม่เห็นกฎใน using-superripple เติมพาธสัมบูรณ์ของ `../using-superripple/references/stack-rules.md` และชื่อแถวที่งานนี้แตะ (React, shadcn/ui, SQL, API, Rust, เบราว์เซอร์) ในส่วน "Stack Rules" ของเทมเพลตผู้ลงมือ **และ**เทมเพลตผู้รีวิว งานที่ไม่แตะแถวใดลบส่วนนั้น
 
 เทมเพลต: [implementer-prompt.md](implementer-prompt.md)
 
@@ -158,7 +164,7 @@ subagent ผู้ลงมือรายงานหนึ่งในสี�
 
 **DONE:** สร้างแพ็กเกจรีวิว (`bash scripts/review-package PLAN_FILE BASE HEAD` ด้วยพาธสัมบูรณ์ จาก working tree ที่คุณลงมืออยู่ — มันพิมพ์พาธไฟล์เฉพาะที่เขียน; BASE คือ commit ที่คุณบันทึกก่อนส่งผู้ลงมือ — ห้ามใช้ `HEAD~1` ซึ่งทิ้งทุก commit ยกเว้นอันสุดท้ายของงานหลาย commit โดยเงียบๆ) จากนั้นส่งผู้รีวิวงานด้วยพาธที่พิมพ์
 
-**งานที่แตะหน้าตา ก่อนสร้างแพ็กเกจรีวิว:** ผู้ลงมือส่ง subagent ไม่ได้ แต่ `/impeccable critique` ต้องใช้สองตัว ดังนั้นคุณเป็นคนรัน `/impeccable critique` กับหน้าจอนั้น (ปิดด้วย `Questions skipped: ทำตามแผนต่อเนื่อง`) ส่งข้อ P0/P1 ให้ผู้ลงมือเดิมแก้ พร้อมสั่งให้มันทำ `/impeccable polish` แล้วตรวจท้ายด้วย superripple:web-design-guidelines แก้ทุกข้อ รัน build ซ้ำ เทียบกับแบบ และเก็บภาพ `built-*` ตาม superripple:frontend-design แล้วจึงสร้างแพ็กเกจรีวิว
+**งานที่แตะหน้าตา ก่อนสร้างแพ็กเกจรีวิว:** ผู้ลงมือส่ง subagent ไม่ได้ แต่ `/impeccable critique` ต้องใช้สองตัว ดังนั้นคุณเป็นคนรัน `/impeccable critique` กับหน้าจอนั้น (ปิดด้วย `Questions skipped: ทำตามแผนต่อเนื่อง`) ส่งข้อ P0/P1 ให้ผู้ลงมือเดิมแก้ พร้อมสั่งให้มันทำ `/impeccable polish` แล้วตรวจท้ายด้วย superripple:web-design-guidelines แก้ทุกข้อ (ยกเว้นตามที่ superripple:frontend-design ขั้น 5 ให้ยกเว้น) รัน build ซ้ำ เทียบกับแบบ และเก็บภาพ `built-*` ตาม superripple:frontend-design แล้วจึงสร้างแพ็กเกจรีวิว
 
 **สถานะอื่น** (DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED): อ่าน [references/handling-reports.md](references/handling-reports.md) และทำตาม ทุกครั้งที่ได้รับ
 

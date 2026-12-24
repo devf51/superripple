@@ -9,8 +9,10 @@ description: "ใช้หลังแผนอนุมัติแล้วแ
 
 ## ขั้นตอน
 
+รันใน working tree ที่จะลงมือจริง มี worktree แยก → สร้างก่อนแล้วรันข้างใน ledger อยู่ใน working tree นั้น ผลที่รันจากที่อื่นไม่ตามไป
+
 1. **ยืนยันว่ายังไม่มีการแก้:** `git status --short` ต้องว่าง (ยกเว้นเอกสารใน `docs/`) มีการแก้ค้าง → บอกผู้ใช้ก่อน ไม่ stash เอง
-2. **หาคำสั่งจริงของโปรเจกต์** จาก CI config, `package.json` scripts, `Makefile`, README: build, typecheck/lint และเทสต์ทั้งชุด ไม่เดาจากชื่อภาษา โปรเจกต์ Rust รวม `cargo clippy --workspace --all-targets` ด้วยเสมอ และจดจำนวนคำเตือนที่มีอยู่ก่อน
+2. **หาคำสั่งจริงของโปรเจกต์** จาก CI config, `package.json` scripts, `Makefile`, README: build, typecheck/lint และเทสต์ทั้งชุด ไม่เดาจากชื่อภาษา โปรเจกต์ Rust รวม `cargo clippy --workspace --all-targets` ด้วยเสมอ และเก็บรายการคำเตือนที่มีอยู่ก่อนเป็นไฟล์ `clippy-baseline.txt` ข้าง ledger ด้วยคำสั่งในหัวข้อ clippy ของ `../using-superripple/references/stack-rules.md`
 3. **รันทุกคำสั่งให้จบ** เก็บผลเต็มเป็นไฟล์ แล้วอ่าน exit code และจำนวนที่ผ่าน/ล้มเหลว
 4. **มีที่ล้มเหลว → รันเฉพาะตัวนั้นซ้ำหนึ่งครั้ง** ผลไม่เหมือนเดิม = เทสต์ไม่นิ่ง จดแยก
 5. **บันทึก** ลง ledger ของแผน (รูปแบบด้านล่าง)
@@ -20,6 +22,7 @@ description: "ใช้หลังแผนอนุมัติแล้วแ
 Baseline: <head7> · build <ผ่าน/ล้มเหลว/ไม่มี> · lint <...> · tests <ผ่าน>/<ทั้งหมด> (`<คำสั่ง>`)
 Baseline failing: <ชื่อเทสต์ทีละตัว หรือ none>
 Baseline flaky: <ชื่อเทสต์ หรือ none>
+Baseline clippy: <จำนวนคำเตือน> (เฉพาะ Rust)
 ```
 
 ledger อยู่ใน workspace ของแผน: `bash <โฟลเดอร์ skill subagent-driven-development>/scripts/sdd-workspace PLAN_FILE` พิมพ์ที่อยู่ออกมา ไฟล์คือ `progress.md` บรรทัดแรกต้องเป็น `# SDD ledger — plan: <พาธไฟล์แผน>` ไม่มีแผน → บันทึกในข้อความตอบผู้ใช้
@@ -29,6 +32,7 @@ ledger อยู่ใน workspace ของแผน: `bash <โฟลเด�
 | ผ่านหมด | บอกหนึ่งบรรทัด แล้วเริ่มลงมือ |
 | มีเทสต์ล้มเหลวหรือ build พังอยู่ก่อน | แสดงรายชื่อ ถามผู้ใช้ว่าจะแก้ก่อนหรือไปต่อโดยถือเป็นของเดิม ห้ามแก้หรือลบเทสต์นั้นเงียบๆ |
 | รันไม่ได้ (ขาด dependency, database, env) | ลองตั้งค่าตามเอกสารโปรเจกต์ ยังไม่ได้ → บอกว่าขาดอะไร และจดว่า "ยังไม่ยืนยัน" ไม่จดว่าผ่าน |
+| clippy มีคำเตือนอยู่ก่อน | ไปต่อได้ เกณฑ์ของทุกงานเป็น "ไม่มีคำเตือนใหม่" แทน exit 0 (`stack-rules.md` ของ `superripple:using-superripple`) |
 | ไม่มีเทสต์เลย | จด `tests none` แล้วทำข้อถัดไป |
 
 ## โค้ดเดิมที่จะแก้แต่ไม่มีเทสต์

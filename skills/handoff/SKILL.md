@@ -58,6 +58,7 @@ commit แยกหนึ่ง commit: `docs: handoff <หัวข้อ>` เ
 ## หลักฐาน
 - เทสต์: baseline <ผ่าน/ล้มเหลวก่อนเริ่ม> → ตอนจบ <ผ่าน/ล้มเหลว> (`<คำสั่ง>`)
 - build: `<คำสั่ง>` → <ผล>
+- e2e: <ผ่าน>/<เวิร์กโฟลว์ทั้งหมด> (ไม่มีหน้าจอ: `- ไม่มี`)
 - security: <verdict> → docs/security/<topic>-security.md
 - code review: <Critical/Important ที่แก้> · Ready to merge: <Yes / With fixes / No>
 
@@ -74,6 +75,14 @@ commit แยกหนึ่ง commit: `docs: handoff <หัวข้อ>` เ
 ## ทำต่อยังไง
 - <คำสั่งตั้งค่า รัน และเทสต์> · <งานถัดไปที่แนะนำ>
 ```
+
+ข้อที่ค้างมาจากหลาย skill ที่ใช้คนละระดับ เขียนในสรุปด้วยระดับเดียวตามตารางนี้:
+
+| ในสรุป | branch-review | scrutinize | security-audit | impeccable |
+|---|---|---|---|---|
+| สูง | Critical | blocker | critical, high | P0 |
+| กลาง | Important | major | medium | P1 |
+| ต่ำ | Minor | nit | low, informational | P2, P3 |
 
 ช่องไหนไม่มีหลักฐาน เขียนว่า `ยังไม่ยืนยัน: <เหตุผล>` ไม่เว้นว่างและไม่เดา
 

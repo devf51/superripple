@@ -29,6 +29,14 @@ Subagent (general-purpose):
 
     Read the implementer's report: [REPORT_FILE]
 
+    ## Stack Rules
+
+    [Delete this section when the task touches none of the rows.]
+    Read [STACK_RULES: absolute path of
+    using-superripple/references/stack-rules.md], rows [ROWS], and the rule files
+    that match the diff. A broken rule is a finding: cite the file. Grade it by
+    its effect, as for any other finding.
+
     ## Diff Under Review
 
     **Base:** [BASE_SHA]
@@ -129,7 +137,8 @@ Subagent (general-purpose):
       design. Its evidence is the build result and the comparison with the
       design in the implementer's report; missing evidence is Important.
     - Rust code: the report must show a clean `cargo clippy` run after the last
-      change. Missing evidence is Important, and so is an `#[allow]` without a
+      change, or no new warnings against the baseline when the project had some.
+      Missing evidence is Important, and so is an `#[allow]` without a
       stated reason.
 
     **Structure:**
@@ -204,6 +213,7 @@ Subagent (general-purpose):
   the plan's Global Constraints section ("ข้อจำกัดทั่วไป" in Thai plans) or the design doc: exact values, formats,
   and stated relationships between components (not process rules — those
   are already in this template)
+- `[STACK_RULES]`, `[ROWS]` — the same values as in the implementer's dispatch
 - `[REPORT_FILE]` — REQUIRED: the file the implementer wrote its detailed
   report to
 - `[BASE_SHA]` — commit before this task
