@@ -154,10 +154,17 @@ git commit -m "feat: add specific feature"
 - [ ] **ขั้น 2: รัน build** `<คำสั่ง>` คาดหวัง: exit 0
 - [ ] **ขั้น 3: เทียบกับแบบ** ที่ <ขนาด desktop> และ <ขนาดมือถือ> คาดหวัง: <สิ่งที่ต้องเห็น รวมสถานะ loading / error / ว่าง>
 - [ ] **ขั้น 4: `/impeccable critique <path>` แล้ว `/impeccable polish <path>`** คาดหวัง: ไม่มี P0/P1 ค้าง
-- [ ] **ขั้น 5: รัน build ซ้ำ เก็บภาพ `built-*.png` แล้ว commit**
+- [ ] **ขั้น 5: ตรวจด้วย superripple:web-design-guidelines กับ `<path>`** คาดหวัง: ไม่มีข้อค้าง หรือมีเหตุผลใน `notes.md`
+- [ ] **ขั้น 6: รัน build ซ้ำ เก็บภาพ `built-*.png` แล้ว commit**
 ````
 
 ยังไม่มี `components.json` แต่ design ใช้ shadcn/ui → งาน UI งานแรกคือ `shadcn init` และ `add` คอมโพเนนต์ที่ `notes.md` ระบุ
+
+ยังไม่มี Playwright ในโปรเจกต์ → งาน UI งานแรกติดตั้งด้วย ตามหัวข้อ "เปิดหน้าจอจริง" ของ `superripple:frontend-design`
+
+### งานที่เป็น Rust
+
+เพิ่มขั้นก่อน commit ทุกครั้ง และใส่ใน "เสร็จเมื่อ": รัน `cargo clippy --workspace --all-targets -- -D warnings` (หรือคำสั่งของโปรเจกต์) คาดหวัง: exit 0 ผู้ลงมือใช้ `superripple:rust-skills` ตอนเขียน
 
 ## สิ่งที่ขั้นตอนต้องมี
 

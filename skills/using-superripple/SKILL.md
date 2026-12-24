@@ -56,6 +56,16 @@ description: "ใช้เมื่อเริ่มบทสนทนาใด
 
 เมื่อมีหลาย skill ที่เกี่ยวข้อง ใช้ skill ด้านกระบวนการก่อน เพราะมันกำหนดแนวทาง แล้วค่อยใช้ skill ด้านการลงมือ (impeccable, shadcn ฯลฯ)
 
+**เขียนโค้ดภาษาหรือเครื่องมือเหล่านี้ เรียก skill คู่กันทุกครั้ง** แม้ไม่ได้ทำตามแผน และใช้คู่กับ test-driven-development:
+
+- **Rust** (`.rs`, `Cargo.toml`) → superripple:rust-skills ก่อนเขียน เปิดไฟล์ใน `rules/` ที่ตรงกับงาน (มีครบในเครื่อง ไม่ต้องดึงจากเน็ต) แล้วรัน `cargo clippy --workspace --all-targets -- -D warnings` หลังแก้ทุกครั้งก่อนบอกว่าเสร็จหรือ commit โปรเจกต์มีคำสั่ง clippy ของตัวเองใช้อันนั้น คำเตือนที่มีอยู่ก่อนเราแก้ให้บอกแยก ห้ามปิดด้วย `#[allow]` โดยไม่มีเหตุผลกำกับ
+- **React / Next.js** → superripple:react-best-practices
+- **SQL, schema, migration ของ PostgreSQL** → superripple:backend-design (มันบอกว่าเปิด skill ฐานข้อมูลตัวไหน)
+- **เปิดเว็บทดสอบในเบราว์เซอร์** → superripple:webapp-testing ลง Playwright ในโปรเจกต์ก่อน ตามวิธีใน superripple:frontend-design
+- **ตัดสินใจเรื่องสถาปัตยกรรม** → เขียน ADR ตาม superripple:system-design
+
+**ชื่อ skill:** ติดตั้งแบบปลั๊กอิน ชื่อขึ้นต้นด้วย `superripple:` ติดตั้งด้วย `npx skills add` ไม่มีคำนำหน้า `superripple:design` ก็คือ skill `design`
+
 ## สัญญาณเตือน
 
 ถ้าคิดแบบนี้ แปลว่ากำลังหาเหตุผลเลี่ยง ให้หยุด:

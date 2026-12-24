@@ -67,12 +67,14 @@ When a term is resolved, update `docs/GLOSSARY.md` right there. Don't batch thes
 
 `GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 
-### Offer ADRs sparingly
+### Record decisions as ADRs
 
-Only offer to create an ADR when all three are true:
+**Architecture decisions always get an ADR.** `superripple:system-design` lists what counts and owns the rules for location, numbering, status and superseding.
+
+For any **other** decision (scope, domain rules, deliberate deviations), only offer an ADR when all three are true:
 
 1. **Hard to reverse**: the cost of changing your mind later is meaningful
 2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+If any of the three is missing, skip the ADR. Both kinds live in `docs/adr/`, follow those same rules, and use the Lightweight template of `superripple:architecture-decision-records`.

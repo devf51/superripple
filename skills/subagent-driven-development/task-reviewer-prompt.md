@@ -128,6 +128,9 @@ Subagent (general-purpose):
     - Do not ask for tests of pure presentation that follows an approved
       design. Its evidence is the build result and the comparison with the
       design in the implementer's report; missing evidence is Important.
+    - Rust code: the report must show a clean `cargo clippy` run after the last
+      change. Missing evidence is Important, and so is an `#[allow]` without a
+      stated reason.
 
     **Structure:**
     - Does each file have one clear responsibility with a well-defined interface?

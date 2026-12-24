@@ -18,7 +18,7 @@ description: "ใช้เมื่อจะเขียน ย้าย หร�
 | Handoff สรุปท้าย | `docs/handoff/<topic>-summary.md` | `superripple:handoff` |
 | รายงาน security | `docs/security/<topic>-security.md`, ตรวจทั้งระบบ: `docs/security/audit-<YYYY-MM-DD>.md` | `superripple:security-audit` |
 | Post-mortem | `docs/postmortem/<topic>.md` | `superripple:post-mortem` |
-| บันทึกการตัดสินใจ | `docs/adr/<NNNN>-<slug>.md` | `superripple:domain-modeling` |
+| บันทึกการตัดสินใจ | `docs/adr/<NNNN>-<slug>.md`, สารบัญ: `docs/adr/README.md` | `superripple:system-design` และ `superripple:backend-design` (สถาปัตยกรรม), `superripple:domain-modeling` (เรื่องอื่น) รูปแบบจาก `superripple:architecture-decision-records` |
 | คำศัพท์ | `docs/GLOSSARY.md` | `superripple:domain-modeling` |
 
 `<topic>` คือชื่อฟีเจอร์แบบ kebab-case ภาษาอังกฤษ ตั้งครั้งเดียวตอน design แล้วใช้คำเดิมทุกโฟลเดอร์ เพื่อให้ค้นคำเดียวเจอทุกเอกสารของฟีเจอร์นั้น

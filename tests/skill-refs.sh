@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Self-check for skills/: every skill has valid frontmatter whose name matches
-# its folder, every superripple:<name> reference names a skill that exists, and
-# no file mentions a removed skill or an old docs path.
+# its folder, every rules/ and references/ file it links to is present, every
+# superripple:<name> reference names a skill that exists, and no file mentions a
+# removed skill or an old docs path.
 # Usage: tests/skill-refs.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -16,6 +17,9 @@ for dir in skills/*/; do
   front=$(head -n 12 "$file")
   grep -qx "name: $name" <<<"$front" || bad "$name: frontmatter name does not match the folder"
   grep -q '^description: .' <<<"$front" || bad "$name: no description"
+  while read -r link; do
+    [ -z "$link" ] || [ -f "$dir$link" ] || bad "$name links to $link, which is missing"
+  done < <(grep -oE '\]\((\./)?(rules|references)/[A-Za-z0-9_./-]+\.md' "$file" | sed 's/^](//' | sort -u)
 done
 
 files=(README.md CLAUDE.md skills hooks)

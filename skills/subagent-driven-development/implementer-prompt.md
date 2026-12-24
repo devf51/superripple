@@ -39,7 +39,8 @@ Subagent (general-purpose):
     3. Verify implementation works. UI work: the project build passes, and you
        compared the rendered screen with the approved design in
        [UI_DESIGN_DIR — docs/design/UI/<screen>/, or delete this sentence for
-       non-UI tasks] at the same viewport size
+       non-UI tasks] at the same viewport size. Rust work: clippy is clean (see
+       "Rust" below)
     4. Commit your work
     5. Self-review (see below)
     6. Report back
@@ -51,6 +52,16 @@ Subagent (general-purpose):
 
     While iterating, run the focused test for what you're changing; run the
     full suite once before committing, not after every edit.
+
+    ## Rust
+
+    [Delete this section when the task has no Rust.]
+    Before writing code, read [RUST_SKILL_DIR: absolute path of the rust-skills
+    folder]/SKILL.md and open the rule files that match the task. They are all on
+    disk; do not fetch them. After every change and before each commit, run
+    `cargo clippy --workspace --all-targets -- -D warnings` (or the project's own
+    clippy command) and fix what it reports. Never silence a lint with `#[allow]`
+    without a stated reason. Report warnings that were there before you.
 
     ## You Do Not Dispatch Subagents
 
@@ -138,6 +149,8 @@ Subagent (general-purpose):
     - **TDD Evidence** (if TDD was required for this task):
       - RED: command run, relevant failing output before implementation, and why the failure was expected
       - GREEN: command run and relevant passing output after implementation
+    - **Rust Evidence** (if the task touches Rust): the clippy command you ran
+      after your last change, its exit code, and the rule ids you applied
     - **UI Evidence** (if the task touches UI): build command and exit code,
       screenshot paths, and each difference from the approved design with the
       reason it stays

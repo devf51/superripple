@@ -148,6 +148,8 @@ digraph process {
 - บันทึกตัวตน agent ของผู้ลงมือจากผลการส่ง — รอบแก้ 1-3 ทำต่อกับ agent นี้
 - ห้ามส่งผู้ลงมือหลายตัวพร้อมกัน (ชนกัน)
 
+- งานที่แตะ Rust: เติมพาธโฟลเดอร์ `rust-skills` ในส่วน Rust ของเทมเพลต subagent ไม่เห็นกฎใน using-superripple
+
 เทมเพลต: [implementer-prompt.md](implementer-prompt.md)
 
 ### 2. จัดการรายงาน
@@ -156,7 +158,7 @@ subagent ผู้ลงมือรายงานหนึ่งในสี�
 
 **DONE:** สร้างแพ็กเกจรีวิว (`bash scripts/review-package PLAN_FILE BASE HEAD` ด้วยพาธสัมบูรณ์ จาก working tree ที่คุณลงมืออยู่ — มันพิมพ์พาธไฟล์เฉพาะที่เขียน; BASE คือ commit ที่คุณบันทึกก่อนส่งผู้ลงมือ — ห้ามใช้ `HEAD~1` ซึ่งทิ้งทุก commit ยกเว้นอันสุดท้ายของงานหลาย commit โดยเงียบๆ) จากนั้นส่งผู้รีวิวงานด้วยพาธที่พิมพ์
 
-**งานที่แตะหน้าตา ก่อนสร้างแพ็กเกจรีวิว:** ผู้ลงมือส่ง subagent ไม่ได้ แต่ `/impeccable critique` ต้องใช้สองตัว ดังนั้นคุณเป็นคนรัน `/impeccable critique` กับหน้าจอนั้น (ปิดด้วย `Questions skipped: ทำตามแผนต่อเนื่อง`) ส่งข้อ P0/P1 ให้ผู้ลงมือเดิมแก้ พร้อมสั่งให้มันทำ `/impeccable polish` รัน build ซ้ำ เทียบกับแบบ และเก็บภาพ `built-*` ตาม superripple:frontend-design แล้วจึงสร้างแพ็กเกจรีวิว
+**งานที่แตะหน้าตา ก่อนสร้างแพ็กเกจรีวิว:** ผู้ลงมือส่ง subagent ไม่ได้ แต่ `/impeccable critique` ต้องใช้สองตัว ดังนั้นคุณเป็นคนรัน `/impeccable critique` กับหน้าจอนั้น (ปิดด้วย `Questions skipped: ทำตามแผนต่อเนื่อง`) ส่งข้อ P0/P1 ให้ผู้ลงมือเดิมแก้ พร้อมสั่งให้มันทำ `/impeccable polish` แล้วตรวจท้ายด้วย superripple:web-design-guidelines แก้ทุกข้อ รัน build ซ้ำ เทียบกับแบบ และเก็บภาพ `built-*` ตาม superripple:frontend-design แล้วจึงสร้างแพ็กเกจรีวิว
 
 **สถานะอื่น** (DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED): อ่าน [references/handling-reports.md](references/handling-reports.md) และทำตาม ทุกครั้งที่ได้รับ
 

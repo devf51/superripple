@@ -39,7 +39,8 @@ and returns the short contract. Before re-dispatching the reviewer, confirm
 the fix report contains the covering tests, the command run, and the
 output; dispatch the re-review once all three are present. For pure visual
 fixes the evidence is the build output and the comparison with the approved
-design instead. Name the
+design instead. Rust
+fixes also need a clean `cargo clippy` run after the last change. Name the
 covering test files in the fix message — a one-line fix does not need the
 whole suite.
 
