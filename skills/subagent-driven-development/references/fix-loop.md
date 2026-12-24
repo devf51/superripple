@@ -1,7 +1,7 @@
 # The Fix Loop
 
 Part of superripple:subagent-driven-development. The task review reported
-spec ❌, a Critical or Important finding, or a ⚠️ item you confirmed as a real
+Requirements ❌, a Critical or Important finding, or a ⚠️ item you confirmed as a real
 gap.
 
 Before the loop starts, two routes leave it immediately:
@@ -13,7 +13,7 @@ Before the loop starts, two routes leave it immediately:
   never enter the loop.
 - A finding labeled plan-mandated — or any finding that conflicts with
   what the plan's text requires — is yours to rule on: weigh the finding
-  against the plan text, decide with the spec as the binding authority, and
+  against the plan text, decide with the design doc as the binding authority, and
   ledger the ruling before you act on it. Do not dismiss the finding because
   the plan mandates it, and do not dispatch a fix that contradicts the plan
   without a recorded ruling.
@@ -37,7 +37,9 @@ own problem — fresh eyes and a capability bump in one move.
 covering the amended code, appends its fix report to the same report file,
 and returns the short contract. Before re-dispatching the reviewer, confirm
 the fix report contains the covering tests, the command run, and the
-output; dispatch the re-review once all three are present. Name the
+output; dispatch the re-review once all three are present. For pure visual
+fixes the evidence is the build output and the comparison with the approved
+design instead. Name the
 covering test files in the fix message — a one-line fix does not need the
 whole suite.
 

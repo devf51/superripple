@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: "Use when discussing codebase terminology, writing or editing docs/GLOSSARY.md, or recording or editing an ADR in docs/adr/. ใช้เมื่อคุยเรื่องคำศัพท์ของระบบ หรือบันทึกการตัดสินใจ keyword: glossary, ADR, คำศัพท์, บันทึกการตัดสินใจ"
 ---
 
 # Domain Modeling
@@ -13,20 +13,20 @@ Most repos have a single [bounded context](https://martinfowler.com/bliki/Bounde
 
 ```
 /
-├── GLOSSARY.md
 ├── docs/
+│   ├── GLOSSARY.md
 │   └── adr/
 │       ├── 0001-event-sourced-orders.md
 │       └── 0002-postgres-for-write-model.md
 └── src/
 ```
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+If a `docs/GLOSSARY-MAP.md` exists, the repo has multiple contexts. The map points to where each one lives:
 
 ```
 /
-├── GLOSSARY-MAP.md
 ├── docs/
+│   ├── GLOSSARY-MAP.md
 │   └── adr/                          ← system-wide decisions
 ├── src/
 │   ├── ordering/
@@ -37,7 +37,7 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 │       └── docs/adr/
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+Create files lazily: only when you have something to write. If no `docs/GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
 
 ## During the session
 
@@ -61,9 +61,9 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-### Update GLOSSARY.md inline
+### Update docs/GLOSSARY.md inline
 
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
+When a term is resolved, update `docs/GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
 `GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 

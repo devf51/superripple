@@ -7,6 +7,22 @@ description: Security guidance and vulnerability review for codebases, APIs, ser
 
 Find vulnerabilities that violate a real trust boundary, then give owners the source evidence, safe reproduction, priority, and smallest effective fix. This is a defensive, source-first workflow. A candidate without a concrete affected principal, resource, or security outcome is not a confirmed finding.
 
+## In a superripple project: where the report goes
+
+This section is a superripple addition. Keep it when you sync the skill with upstream. The working files of every mode (packets, `$OUT`, run directories) stay outside the repository, as the modes below require. Only the finished report goes into the project:
+
+| Run | Report in the project |
+|-----|-----------------------|
+| Diff review of a branch, after implementation (`executing-plans` and `subagent-driven-development` call it) | `docs/security/<topic>-security.md`, with the same `<topic>` as `docs/design/<topic>-design.md` |
+| Full audit (unit review or six-phase) | `docs/security/audit-<YYYY-MM-DD>.md`: the summary and the confirmed findings, with the path of the full run directory |
+
+The report has these parts, in this order: the range or commit that was checked; the verdict (`pass`, `blocked`, or `incomplete` with the reason); one row for each finding (severity, file:line, what an attacker gets, fix, status `fixed <commit>` / `open` / `accepted by <who>`); what was not checked. Run the diff review again after the fixes, and update the rows in the same file.
+
+- Read `docs/design/<topic>-design.md` first: the users and permissions of section 0, the "who may call" column of section 5, and the tables of section 6 state what must hold. A threat model, when the project has one, is `docs/security/threat-model.md`.
+- Never put a real secret, token, or personal record in the report.
+- An `open` finding of severity high or critical in a repository that people outside the project can read: ask the user before you commit the report.
+- Put the verdict and each open finding in the summary handoff (`docs/handoff/<topic>-summary.md`).
+
 ## Choose a workflow
 
 Each workflow finds a different kind of defect. Choose from what the user asks and what the code is, not from habit. For a full audit, run `node "$SKILL_DIR/advise.cjs" --repo <checkout>` first: it reads the repository (no code runs, nothing is fetched), prints the steps to run with an estimate of agents and hours, the warnings about what the audit cannot see, and the questions to ask the user. Show that output to the user with your plan.

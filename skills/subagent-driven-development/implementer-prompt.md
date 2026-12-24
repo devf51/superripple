@@ -33,8 +33,13 @@ Subagent (general-purpose):
 
     Once you're clear on requirements:
     1. Implement exactly what the task specifies
-    2. Write tests (following TDD if task says to)
-    3. Verify implementation works
+    2. Logic: follow TDD, test first. This includes logic inside UI: form
+       validation, calculations, state handling, conditional display. Pure
+       presentation that follows an approved design needs no tests
+    3. Verify implementation works. UI work: the project build passes, and you
+       compared the rendered screen with the approved design in
+       [UI_DESIGN_DIR — docs/design/UI/<screen>/, or delete this sentence for
+       non-UI tasks] at the same viewport size
     4. Commit your work
     5. Self-review (see below)
     6. Report back
@@ -94,7 +99,7 @@ Subagent (general-purpose):
     Review your work with fresh eyes. Ask yourself:
 
     **Completeness:**
-    - Did I fully implement everything in the spec?
+    - Did I fully implement everything in the brief?
     - Did I miss any requirements?
     - Are there edge cases I didn't handle?
 
@@ -110,7 +115,7 @@ Subagent (general-purpose):
 
     **Testing:**
     - Do tests actually verify behavior (not just mock behavior)?
-    - Did I follow TDD if required?
+    - Did all logic, including logic inside UI components, get a test first?
     - Are tests comprehensive?
     - Is the test output pristine (no stray warnings or noise)?
 
@@ -133,6 +138,9 @@ Subagent (general-purpose):
     - **TDD Evidence** (if TDD was required for this task):
       - RED: command run, relevant failing output before implementation, and why the failure was expected
       - GREEN: command run and relevant passing output after implementation
+    - **UI Evidence** (if the task touches UI): build command and exit code,
+      screenshot paths, and each difference from the approved design with the
+      reason it stays
     - Files changed
     - Self-review findings (if any)
     - Any issues or concerns
