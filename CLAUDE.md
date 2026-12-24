@@ -29,6 +29,7 @@ brainstorming → grill-with-docs → design (system-design, frontend-design, ba
 - เกณฑ์ "งานเล็ก" (ไฟล์เดียว ไม่แตะโลจิก, API หรือฐานข้อมูล) อยู่ทั้งใน `using-superripple` และ `brainstorming` แก้ต้องแก้คู่กัน
 - `rust-skills/rules/` ต้องมีครบ ไม่อย่างนั้น skill จะสั่งให้ไปดึงกฎจาก GitHub
 - repo ต้องติดตั้งด้วย `npx skills add devf51/superripple` ได้: ทุก skill อยู่ที่ `skills/<ชื่อ>/SKILL.md` ใช้ได้โดยไม่พึ่ง hook หรือไฟล์นอก `skills/` ตรวจด้วย `npx skills add . --list`
+- ทางติดตั้งหลักใน README คือปลั๊กอิน `claude plugin update` ดึงของใหม่เฉพาะเมื่อเลขเวอร์ชันเปลี่ยน ก่อนรวมงานเข้า `main` ต้องรัน `scripts/bump-version.sh <เวอร์ชันใหม่>`
 - `security-audit` มีหัวข้อ "In a superripple project" (รวมหัวข้อย่อย "When the diff review is incomplete") ที่เราเพิ่มเอง sync จากต้นทางแล้วต้องใส่กลับ
 
 ## กฎที่ปลั๊กอินบังคับกับ AI (อย่าทำให้อ่อนลงโดยไม่ถามผู้ใช้)

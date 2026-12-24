@@ -38,7 +38,40 @@ Where our rules differ from an unchanged skill (money, JSON names, clippy, tests
 
 ## ติดตั้ง (Install)
 
-รันในโฟลเดอร์โปรเจกต์ คำสั่งเดียว ดึงจาก GitHub โดยตรง ต้องมี Node.js:
+### ทางหลัก: ปลั๊กอินของ Claude Code
+
+คำสั่งเดียว ลงให้ทั้งเครื่อง ได้ทุก skill พร้อม hook ที่เริ่ม workflow ทุกเซสชัน ต้องมี Node.js:
+
+```
+npx -y @anthropic-ai/claude-code plugin install superripple --marketplace devf51/superripple
+```
+
+มีคำสั่ง `claude` ในเครื่องแล้ว ใช้แบบสั้นได้:
+
+```
+claude plugin install superripple --marketplace devf51/superripple
+```
+
+เปิด Claude Code ใหม่หลังติดตั้ง
+
+**เคยลงด้วย `npx skills add`** → ลบชุดนั้นก่อน ไม่อย่างนั้น skill จะซ้ำกันสองชุด รัน `npx skills remove` (ลงแบบทั้งเครื่องเติม `--global`) แล้วเลือกเฉพาะของ superripple อย่าใช้ `--all` เพราะจะลบ skill จากที่อื่นด้วย
+
+**มีปลั๊กอิน superpowers ตัวเดิม** → ปิดก่อน เพราะชื่อ skill ซ้ำกันและเก็บไฟล์คนละที่:
+
+```
+claude plugin disable superpowers@superpowers-marketplace
+```
+
+**อัปเดต** แล้วเปิด Claude Code ใหม่:
+
+```
+claude plugin marketplace update superripple-dev
+claude plugin update superripple@superripple-dev
+```
+
+### อีกทาง: ลงเฉพาะ skill (AI ตัวอื่น หรือเฉพาะโปรเจกต์)
+
+ทางนี้ได้ skill แยกตัว ไม่ใช่ปลั๊กอิน และไม่มี hook รันในโฟลเดอร์โปรเจกต์:
 
 ```
 npx skills add devf51/superripple
@@ -57,25 +90,10 @@ npx skills add devf51/superripple --skill '*' --agent claude-code --yes
 | ดูรายชื่อก่อนลง | `npx skills add devf51/superripple --list` |
 | ลงจาก branch อื่น | `npx skills add devf51/superripple#<branch>` |
 
-`npx skills` ลงเฉพาะ skill ไม่ลง hook ที่สั่งให้อ่าน `using-superripple` ทุกครั้งที่เริ่มเซสชัน เพื่อให้แน่ใจว่า AI เริ่มจาก skill นั้นเสมอ เพิ่มบรรทัดนี้ใน `CLAUDE.md` (หรือ `AGENTS.md`) ของโปรเจกต์:
+เพิ่มบรรทัดนี้ใน `CLAUDE.md` (หรือ `AGENTS.md`) ของโปรเจกต์แทน hook:
 
 ```
 เริ่มทุกบทสนทนาด้วยการเรียก skill `using-superripple` ก่อนตอบหรือลงมือทำอะไร
-```
-
-### อีกทาง: ลงเป็นปลั๊กอินของ Claude Code
-
-ได้ hook มาด้วย ไม่ต้องเพิ่มบรรทัดข้างบน:
-
-```
-/plugin marketplace add devf51/superripple
-/plugin install superripple@superripple-dev
-```
-
-**เลือกทางเดียว** ลงทั้งสองทางจะมี skill ซ้ำกันสองชุด และถ้ามีปลั๊กอิน superpowers ตัวเดิมอยู่ ให้ปิดก่อน เพราะชื่อ skill ซ้ำกันและเก็บไฟล์คนละที่:
-
-```
-claude plugin disable superpowers@superpowers-marketplace
 ```
 
 ## Notes
